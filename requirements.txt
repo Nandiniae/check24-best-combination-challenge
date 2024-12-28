@@ -1,0 +1,4 @@
+pandas~=2.2.3
+PyQt6~=6.8.0
+numpy~=2.2.1
+ortools~=9.11.4210
