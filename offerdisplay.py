@@ -1,16 +1,15 @@
 import math
 import time
 
-from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QColor, QPalette
-from PyQt6.QtWidgets import QWidget, QListWidget, QListWidgetItem, QGridLayout, QLabel, QScrollArea, QVBoxLayout, \
-    QFrame, QHBoxLayout, QPushButton, QRadioButton
-from pandas import Series
 import pandas as pd
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QPalette
+from PyQt6.QtWidgets import QWidget, QGridLayout, QLabel, QScrollArea, QVBoxLayout, \
+    QFrame, QHBoxLayout, QPushButton, QRadioButton
 
 import offerselection as os
-from offerselection import packages
 import teamselection as ts
+from offerselection import packages
 
 
 class OfferDisplay(QScrollArea):
@@ -165,19 +164,20 @@ class OfferDisplay(QScrollArea):
         offers = [o for o in sorted_packages.index if str(o) in solution_ids]
         if sorting_selected == "Exklusive Spiele":
             already_seen = games_per_package[offers[0]]
-            for i in range(1, len(offers)):
-                new_games = games_per_package[offers[i]].drop(already_seen.values, errors="ignore")
-                exclusives[offers[i]] = new_games
-                if not sorted_game_ids_bol:
-                    sorted_game_ids = new_games
-                    sorted_game_ids_bol = True
-                else:
-                    sorted_game_ids = pd.concat([sorted_game_ids, new_games])
-                already_seen = pd.concat([already_seen, new_games])
+            if len(offers) > 1:
+                for i in range(1, len(offers)):
+                    new_games = games_per_package[offers[i]].drop(already_seen.values, errors="ignore")
+                    exclusives[offers[i]] = new_games
+                    if not sorted_game_ids_bol:
+                        sorted_game_ids = new_games
+                        sorted_game_ids_bol = True
+                    else:
+                        sorted_game_ids = pd.concat([sorted_game_ids, new_games])
+                    already_seen = pd.concat([already_seen, new_games])
         offers += [o for o in sorted_packages.index if str(o) not in solution_ids]
 
         sorted_len = len(sorted_game_ids)
-        if sorting_selected == "Exklusive Spiele":
+        if sorting_selected == "Exklusive Spiele" and sorted_len > 0:
             sorted_game_ids = pd.concat(
                 [sorted_game_ids, filtered_games["id"].drop(sorted_game_ids.values, errors="ignore")])
         else:

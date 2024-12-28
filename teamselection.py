@@ -47,6 +47,8 @@ class TeamSelection(QWidget):
             item = self.added_teams.takeItem(self.added_teams.currentRow())
             self.added_teams_list.remove(item.text())
             self.added_teams.update()
+            if len(self.added_teams_list) == 0:
+                self.search.setEnabled(False)
 
         rm_button.clicked.connect(rm_team)
 
@@ -55,12 +57,13 @@ class TeamSelection(QWidget):
         layout.addWidget(self.added_teams, 0, 0)
         layout.addWidget(rm_button, 0, 1, Qt.AlignmentFlag.AlignTop)
 
-        search = QPushButton("Suchen")
-        search.clicked.connect(self.search_window)
+        self.search = QPushButton("Suchen")
+        self.search.clicked.connect(self.search_window)
 
-        layout.addWidget(search)
+        layout.addWidget(self.search)
 
     def search_window(self):
+
         od.OfferDisplay(self.windows, self.added_teams_list)
 
     def add_team(self):
@@ -69,6 +72,7 @@ class TeamSelection(QWidget):
             self.added_teams_list.append(self.line_input.text())
             self.line_input.clear()
             self.add_button.setStyleSheet("background-color: green")
+            self.search.setEnabled(True)
         else:
             self.add_button.setStyleSheet("background-color: red")
 
