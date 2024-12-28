@@ -22,7 +22,7 @@ class TeamSelection(QWidget):
 
         self.teams = os.get_teams()
 
-        self.line_input = QLineEdit()
+        self.line_input = QLineEdit("Verein")
         completer = QCompleter(self.teams)
         completer.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
         self.line_input.setCompleter(completer)
