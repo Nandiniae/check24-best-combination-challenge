@@ -1,19 +1,16 @@
 import math
 import time
-from ortools.init.python import init
-from ortools.linear_solver import pywraplp
 
 import pandas as pd
-import numpy as np
+from ortools.linear_solver import pywraplp
 
 
 def get_teams():
     return teams
 
 
-def sorted_streaming(want_teams, what_game_selected,pricing_selected):
+def sorted_streaming(want_teams, what_game_selected, pricing_selected):
     global games
-    start = time.perf_counter()
     what_game_selected = what_game_selected.lower()
     if pricing_selected == "Jährlich":
         pricing_selected = "monthly_price_yearly_subscription_in_cents"
@@ -81,7 +78,6 @@ def sorted_streaming(want_teams, what_game_selected,pricing_selected):
     else:
         print("Not working")
         print(status)
-
 
     return sorted_packages, available_games, solution_ids, games_per_package, filtered_games
 
