@@ -19,7 +19,7 @@ class Window(QWidget):
 
         windows = QStackedLayout()
         self.setLayout(windows)
-        ts.TeamSelection(windows, ["Deutschland", "Bayern München", "Frankreich", "FC Augsburg"])
+        ts.TeamSelection(windows, ["Bayern München"])
 
 
 def main_data():
