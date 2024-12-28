@@ -1,5 +1,4 @@
 import math
-import time
 
 import pandas as pd
 from ortools.linear_solver import pywraplp
@@ -93,7 +92,7 @@ offers = pd.read_csv("csv/bc_streaming_offer.csv")
 packages = pd.read_csv("csv/bc_streaming_package.csv")
 packages.set_index("id", inplace=True, drop=False)
 packages_1c = packages.copy(True)
-# Make the price of free packages 1c so the solver minimises the amount of packages
+# Make the price of free packages 1c so the solver minimizes the amount of packages
 packages_1c["monthly_price_yearly_subscription_in_cents"] = (
     packages_1c["monthly_price_yearly_subscription_in_cents"].apply(lambda a: max(1, a)))
 # Make the missing monthly prices like you would buy the yearly and only use it one month
