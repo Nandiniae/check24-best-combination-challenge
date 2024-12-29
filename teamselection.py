@@ -25,6 +25,7 @@ class TeamSelection(QWidget):
         self.line_input = QLineEdit("Verein")
         completer = QCompleter(self.teams)
         completer.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
+        completer.setFilterMode(Qt.MatchFlag.MatchContains)
         self.line_input.setCompleter(completer)
         self.line_input.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(self.line_input, 1, 0)
@@ -43,14 +44,7 @@ class TeamSelection(QWidget):
 
         rm_button = QPushButton("-")
 
-        def rm_team():
-            item = self.added_teams.takeItem(self.added_teams.currentRow())
-            self.added_teams_list.remove(item.text())
-            self.added_teams.update()
-            if len(self.added_teams_list) == 0:
-                self.search.setEnabled(False)
-
-        rm_button.clicked.connect(rm_team)
+        rm_button.clicked.connect(self.rm_team)
 
         layout.addWidget(self.add_button, 1, 1)
 
@@ -58,13 +52,19 @@ class TeamSelection(QWidget):
         layout.addWidget(rm_button, 0, 1, Qt.AlignmentFlag.AlignTop)
 
         self.search = QPushButton("Suchen")
-        self.search.clicked.connect(self.search_window)
+        self.search.clicked.connect(self.create_offer_display)
 
         layout.addWidget(self.search)
 
-    def search_window(self):
-
+    def create_offer_display(self):
         od.OfferDisplay(self.windows, self.added_teams_list)
+
+    def rm_team(self):
+        item = self.added_teams.takeItem(self.added_teams.currentRow())
+        self.added_teams_list.remove(item.text())
+        self.added_teams.update()
+        if len(self.added_teams_list) == 0:
+            self.search.setEnabled(False)
 
     def add_team(self):
         if self.line_input.text() in self.teams and self.line_input.text() not in self.added_teams_list:
