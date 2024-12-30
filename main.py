@@ -13,7 +13,8 @@ global teams
 class Window(QWidget):
     def __init__(self):
         super().__init__()
-        self.resize(1800, 1000)
+        self.resize(900, 900)
+        self.showMaximized()
         self.setWindowTitle("Streaming Vergleich")
         self.setWindowIcon(QIcon("assets/soccer-ball-vector-icon.jpg"))
 

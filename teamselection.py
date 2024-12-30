@@ -22,7 +22,8 @@ class TeamSelection(QWidget):
 
         self.teams = os.get_teams()
 
-        self.line_input = QLineEdit("Verein")
+        self.line_input = QLineEdit()
+        self.line_input.setPlaceholderText("Team von dem du Spiele sehen willst")
         completer = QCompleter(self.teams)
         completer.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
         completer.setFilterMode(Qt.MatchFlag.MatchContains)
