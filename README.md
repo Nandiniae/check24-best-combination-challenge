@@ -15,5 +15,5 @@ rewrite this in C++ or Java. The program could also use the same core library be
 # How to run
 Needed:
 python 3.12 \
-pip install requirements.txt
+pip install requirements.txt \
 python main.py
